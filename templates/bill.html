@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<section class="card narrow" id="print-area"><h1>GreenLeaf Grocers</h1><p>Sales Bill #{{sale.sale_id}}<br>{{sale.sale_date}} {{sale.sale_time}}<br>Cashier: {{sale.username}}</p>
+<table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>{% for i in items %}<tr><td>{{i.name}}</td><td>{{i.quantity}}</td><td>₹{{"%.2f"|format(i.price)}}</td><td>₹{{"%.2f"|format(i.line_total)}}</td></tr>{% endfor %}</table>
+<p>Discount: ₹{{"%.2f"|format(sale.discount)}}<br><strong>Total: ₹{{"%.2f"|format(sale.total_amount)}}</strong></p></section><button onclick="window.print()">Print bill</button> <a href="{{url_for('billing')}}">New bill</a>{% endblock %}

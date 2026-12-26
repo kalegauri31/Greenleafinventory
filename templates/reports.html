@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h1>Analytics & Reports</h1><form class="inline" method="get"><label>From</label><input type="date" name="start" value="{{start}}"><label>To</label><input type="date" name="end" value="{{end}}"><button>Apply</button><a class="button secondary" href="{{url_for('export_reports',start=start,end=end)}}">Export CSV</a></form>
+<div class="grid"><div class="stat"><span>Total revenue</span><strong>₹{{"%.2f"|format(revenue)}}</strong></div><div class="stat"><span>Number of bills</span><strong>{{bills}}</strong></div><div class="stat"><span>Average bill value</span><strong>₹{{"%.2f"|format(avg)}}</strong></div></div>
+<section class="card"><h2>Daily revenue trend</h2><img class="chart" src="{{url_for('chart')}}" alt="Daily revenue chart"></section>
+<section class="card"><h2>Top 10 selling products</h2><table><tr><th>Product</th><th>Quantity</th><th>Revenue</th></tr>{% for r in top %}<tr><td>{{r.name}}</td><td>{{r.quantity}}</td><td>₹{{"%.2f"|format(r.revenue)}}</td></tr>{% else %}<tr><td colspan="3">No sales in this period.</td></tr>{% endfor %}</table></section>
+<section class="card"><h2>Category-wise sales</h2><table><tr><th>Category</th><th>Revenue</th></tr>{% for r in categories %}<tr><td>{{r.category}}</td><td>₹{{"%.2f"|format(r.revenue)}}</td></tr>{% endfor %}</table></section>
+<section class="card"><h2>Slow-moving products (no sale in 30 days)</h2>{% for p in slow %}<span class="chip">{{p.name}}</span>{% else %}<p>None.</p>{% endfor %}</section>
+{% endblock %}

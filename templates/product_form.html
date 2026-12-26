@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<section class="card narrow"><h1>{{'Edit' if product else 'Add'}} product</h1><form method="post">
+<label>Product name</label><input name="name" required value="{{product.name if product else ''}}">
+<label>Category</label><input name="category" required value="{{product.category if product else ''}}">
+<label>Unit price (₹)</label><input type="number" step="0.01" min="0" name="unit_price" required value="{{product.unit_price if product else ''}}">
+<label>Stock quantity</label><input type="number" min="0" name="stock_qty" required value="{{product.stock_qty if product else 0}}">
+<label>Reorder level</label><input type="number" min="0" name="reorder_level" required value="{{product.reorder_level if product else 5}}">
+<label>Expiry date</label><input type="date" name="expiry_date" value="{{product.expiry_date if product and product.expiry_date else ''}}">
+<button>Save product</button> <a href="{{url_for('products')}}">Cancel</a></form></section>{% endblock %}
